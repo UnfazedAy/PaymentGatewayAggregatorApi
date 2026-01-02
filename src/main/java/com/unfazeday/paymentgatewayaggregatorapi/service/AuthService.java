@@ -3,10 +3,12 @@ package com.unfazeday.paymentgatewayaggregatorapi.service;
 import com.unfazeday.paymentgatewayaggregatorapi.dto.authDto.AuthResponse;
 import com.unfazeday.paymentgatewayaggregatorapi.dto.authDto.LoginRequest;
 import com.unfazeday.paymentgatewayaggregatorapi.dto.authDto.RegisterRequest;
+import com.unfazeday.paymentgatewayaggregatorapi.exception.ApiException;
 import com.unfazeday.paymentgatewayaggregatorapi.model.User;
 import com.unfazeday.paymentgatewayaggregatorapi.repository.UserRepository;
 import com.unfazeday.paymentgatewayaggregatorapi.security.JwtService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -23,7 +25,10 @@ public class AuthService {
     public AuthResponse register(RegisterRequest request) {
         // Check that the user doesn't exist yet
         if (userRepository.existsByEmail(request.getEmail())) {
-            throw new RuntimeException("Email already exist");
+            throw new ApiException(
+                    "Email already exists",
+                    HttpStatus.CONFLICT
+            );
         }
 
         // Create new user
@@ -56,7 +61,10 @@ public class AuthService {
 
         // If authentication is successfull then generate token
         User user = userRepository.findByEmail(request.getEmail())
-                .orElseThrow(() -> new RuntimeException("User not found"));
+                .orElseThrow(() -> new ApiException(
+                        "User not found",
+                        HttpStatus.NOT_FOUND
+                ));
 
         String jwtToken = jwtService.generateToken(user, user.getId());
 

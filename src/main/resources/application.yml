@@ -23,6 +23,14 @@ spring:
           charset: UTF-8
         format_sql: true
 
+logging:
+  file:
+    name: logs/payment-gateway.log
+  level:
+    root: INFO
+    com.unfazeday.paymentgatewayaggregatorapi: DEBUG
+
+
 jwt:
   secret: ${JWT_SECRET}
   expiration: ${JWT_EXPIRATION:86400000}
