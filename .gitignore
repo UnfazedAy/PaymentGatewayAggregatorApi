@@ -38,3 +38,4 @@ build/
 .env.production
 .env.*.local
 docker*
+logs
