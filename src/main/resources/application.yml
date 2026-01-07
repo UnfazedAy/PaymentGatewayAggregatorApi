@@ -33,10 +33,11 @@ logging:
 
 jwt:
   secret: ${JWT_SECRET}
-  expiration: ${JWT_EXPIRATION:86400000}
+  expiration: ${JWT_EXPIRATION}
 
 paystack:
   secret-key: ${PAYSTACK_SECRET_KEY}
+  base-url: ${PAYSTACK_BASE_URL}
 
 flutterwave:
   secret-key: ${FLUTTERWAVE_SECRET_KEY}

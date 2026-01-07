@@ -45,8 +45,7 @@ public class SecurityConfig {
                         .requestMatchers(
                                 "/auth/**",
                                 "/webhooks/**",
-                                "/swagger-ui/**",
-                                "/v3/api-docs/**"
+                                "/swagger-ui/**"
                         ).permitAll()
                         .anyRequest().authenticated()
                 )
