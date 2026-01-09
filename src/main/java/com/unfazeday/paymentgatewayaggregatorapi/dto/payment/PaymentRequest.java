@@ -1,13 +1,19 @@
 package com.unfazeday.paymentgatewayaggregatorapi.dto.payment;
 
 import jakarta.validation.constraints.*;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
 import java.math.BigDecimal;
 import java.util.Map;
 
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
 public class PaymentRequest {
     @NotBlank(message = "Provider is required")
-    private String provider; // "paystack", "flutterwave", "stripe"
+    private String provider;
 
     @NotNull(message = "Amount is required")
     @DecimalMin(value = "0.01", message = "Amount must be greater than 0")
