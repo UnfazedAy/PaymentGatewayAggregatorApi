@@ -2,6 +2,7 @@ package com.unfazeday.paymentgatewayaggregatorapi.client.paystack;
 
 import com.unfazeday.paymentgatewayaggregatorapi.client.paystack.dto.PaystackInitRequest;
 import com.unfazeday.paymentgatewayaggregatorapi.client.paystack.dto.PaystackInitResponse;
+import com.unfazeday.paymentgatewayaggregatorapi.client.paystack.dto.PaystackVerifyResponse;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -20,6 +21,6 @@ public interface PaystackClient {
     PaystackInitResponse initializeTransaction(@RequestBody PaystackInitRequest request);
 
     @GetMapping(path = "/transaction/verify/{reference}")
-    PaystackInitResponse verifyTransaction(@PathVariable String reference);
+    PaystackVerifyResponse verifyTransaction(@PathVariable String reference);
 
 }

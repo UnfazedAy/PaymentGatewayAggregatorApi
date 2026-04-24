@@ -11,5 +11,4 @@ public class PaymentGatewayAggregatorApiApplication {
     public static void main(String[] args) {
         SpringApplication.run(PaymentGatewayAggregatorApiApplication.class, args);
     }
-
 }

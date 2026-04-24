@@ -3,7 +3,8 @@ package com.unfazeday.paymentgatewayaggregatorapi.model;
 import com.unfazeday.paymentgatewayaggregatorapi.model.enums.TransactionStatus;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
-import lombok.Data;
+import lombok.Builder;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
 
 import java.math.BigDecimal;
@@ -12,9 +13,10 @@ import java.util.UUID;
 
 @Entity
 @Table(name = "transactions")
-@Data
+@Getter
 @NoArgsConstructor
 @AllArgsConstructor
+@Builder
 public class Transaction {
 
     @Id
@@ -71,5 +73,13 @@ public class Transaction {
     @PreUpdate
     protected void onUpdate() {
         this.updatedAt = LocalDateTime.now();
+    }
+
+    public void markSuccess() {
+        this.status = TransactionStatus.SUCCESS;
+    }
+
+    public void markFailed() {
+        this.status = TransactionStatus.FAILED;
     }
 }

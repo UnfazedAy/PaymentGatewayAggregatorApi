@@ -38,7 +38,7 @@ public class SecurityConfig {
                         .authenticationEntryPoint((request, response, authException) -> {
                             response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
                             response.setContentType("application/json");
-                            response.getWriter().write("{\"error\":\"Unauthorized\"}");
+                            response.getWriter().write("{\"status\":401,\"message\":\"Unauthorized\",\"timestamp\":\"" + java.time.LocalDateTime.now() + "\",\"errors\":null}");
                         })
                 )
                 .authorizeHttpRequests(auth -> auth

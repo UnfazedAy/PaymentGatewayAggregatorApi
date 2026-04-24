@@ -6,10 +6,7 @@ import com.unfazeday.paymentgatewayaggregatorapi.service.PaymentService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/payments")
@@ -23,4 +20,10 @@ public class PaymentController {
         PaymentResponse response = paymentService.initiatePayment(paymentRequest);
         return ResponseEntity.ok(response);
     }
+
+    @GetMapping(path = "verify/{reference}")
+    public ResponseEntity<PaymentResponse> verifyPayment(@PathVariable String reference) {
+        PaymentResponse response = paymentService.verifyPayment(reference);
+        return ResponseEntity.ok(response);
+        }
 }
